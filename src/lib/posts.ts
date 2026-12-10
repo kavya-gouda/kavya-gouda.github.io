@@ -38,5 +38,6 @@ export function tagSlug(tag: string): string {
 
 export async function getProjects() {
   const projects = await getCollection("projects");
-  return projects.sort((a, b) => a.data.order - b.data.order);
+  // Newest year first. order breaks ties within a year (lower comes first).
+  return projects.sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order);
 }

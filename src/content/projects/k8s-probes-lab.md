@@ -2,7 +2,7 @@
 title: "Kubernetes Probes Lab"
 summary: "Hands-on scenarios that show what bad and good liveness, readiness and startup probes do to a rollout."
 year: 2025
-order: 2
+order: 1
 status: Lab
 stack: ["Kubernetes", "Argo Rollouts", "Canary", "Shell"]
 repo: "https://github.com/kavya-gouda/k8s-probes-lab-repo"

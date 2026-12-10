@@ -2,7 +2,7 @@
 title: "Multi-Region AKS"
 summary: "Azure Front Door and Application Gateway in front of AKS clusters in two regions, with blue-green releases."
 year: 2025
-order: 1
+order: 2
 status: Lab
 stack: ["Azure", "AKS", "Front Door", "App Gateway", "Terraform"]
 ---

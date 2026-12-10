@@ -2,7 +2,7 @@
 title: "Learning AI in Public"
 summary: "My notes and small projects on LLMs, prompting, agents, RAG, vector databases and fine-tuning, with a progress tracker."
 year: 2026
-order: 4
+order: 1
 status: Learning
 stack: ["LLMs", "Agents", "RAG", "Python"]
 repo: "https://github.com/kavya-gouda/learning-ai-in-public"
