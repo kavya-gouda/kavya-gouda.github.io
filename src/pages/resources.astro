@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+
+const resources = [
+  {
+    title: "DevOps coding-agent prompt",
+    description: "A system prompt for a DevOps-focused coding agent: think before acting, state assumptions, stop and ask when information is missing.",
+    href: "/resources/kavya.prompt.md",
+    label: "Download",
+  },
+  {
+    title: "Cilium: Up and Running",
+    description: "Reference on eBPF-based networking, observability and security with Cilium.",
+    href: "/resources/cilium-up-and-running.pdf",
+    label: "Download PDF",
+  },
+];
+---
+
+<Base title="Resources" description="Downloads and references.">
+  <div class="page">
+    <h1 class="page-title">Resources</h1>
+    <p class="page-lede">Files and references I use and share.</p>
+    <ul class="list">
+      {resources.map((r) => (
+        <li>
+          <a class="list-item" href={r.href} download>
+            <span class="res-link">{r.label}</span>
+            <span>
+              <span class="list-title">{r.title}</span><br />
+              <span style="color:var(--muted)">{r.description}</span>
+            </span>
+            <span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

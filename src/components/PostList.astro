@@ -1,0 +1,25 @@
+---
+import { formatDate, readingTime, postHref, type Post } from "../lib/posts";
+interface Props { posts: Post[]; }
+const { posts } = Astro.props;
+---
+
+<ul class="list">
+  {posts.map((p) => (
+    <li>
+      <a
+        class="list-item"
+        href={postHref(p)}
+        target={p.data.externalUrl ? "_blank" : undefined}
+        rel={p.data.externalUrl ? "noopener noreferrer" : undefined}
+      >
+        <span class="mono">{formatDate(p.data.date)}</span>
+        <span class="list-title">{p.data.title}</span>
+        <span class="list-meta">
+          {p.data.externalUrl ? <span class="ext">LinkedIn ↗</span> : <span class="mono">{readingTime(p.body)} min</span>}
+          {p.data.draft && <span class="ext">Draft</span>}
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,53 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Old site used post.html?slug=... and these slugs. Keep the shared links working.
+[[redirects]]
+  from = "/post.html"
+  to = "/blog/aws-sts-assume-role"
+  status = 301
+  query = { slug = "AWS-STS-AssumeRole" }
+
+[[redirects]]
+  from = "/post.html"
+  to = "/blog/aks-dra-devices-drivers"
+  status = 301
+  query = { slug = "aks-dra-devices-drivers" }
+
+[[redirects]]
+  from = "/post.html"
+  to = "/blog/shell-scripting-for-devops-engineer"
+  status = 301
+  query = { slug = "shell-scripting-for-Devops-Engineer" }
+
+[[redirects]]
+  from = "/post.html"
+  to = "/blog/aks-authn-authz-introduction"
+  status = 301
+  query = { slug = "Authentication-and-Authorization-in-AKS" }
+
+[[redirects]]
+  from = "/post.html"
+  to = "/blog"
+  status = 301
+
+[[redirects]]
+  from = "/posts"
+  to = "/blog"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    X-Frame-Options = "DENY"
+
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
