@@ -1,0 +1,30 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getProjects } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const projects = await getProjects();
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base title={d.title} description={d.summary}>
+  <article class="article">
+    <header class="article-head">
+      <a class="mono" href="/projects">← Projects</a>
+      <h1 class="article-title">{d.title}</h1>
+      <p class="mono">{d.year} · {d.status}</p>
+      <p class="lede" style="margin-top:16px">{d.summary}</p>
+      <div class="row-stack" style="margin-top:20px; display:flex; flex-wrap:wrap; gap:6px">
+        {d.stack.map((s) => <span class="chip">{s}</span>)}
+      </div>
+      {d.repo && <a class="link-more" href={d.repo} target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>}
+    </header>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

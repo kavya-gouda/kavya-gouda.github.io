@@ -1,0 +1,145 @@
+---
+import "@fontsource-variable/inter-tight";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { SITE, NAV } from "../data/site";
+
+interface Props {
+  title?: string;
+  description?: string;
+  type?: "website" | "article";
+}
+
+const { title, description = SITE.description, type = "website" } = Astro.props;
+const pageTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${SITE.role}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#060b0e" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}: Writing`} href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:type" content={type} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="stage" aria-hidden="true"></div>
+
+    <header class="site-header" id="site-header">
+      <a class="logo" href="/" aria-label={`${SITE.name}, home`}>Kavya<i>—</i>Gouda</a>
+      <span class="header-rule" aria-hidden="true"></span>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span class="plus" aria-hidden="true">+</span>
+        <span id="menu-label">Menu</span>
+      </button>
+    </header>
+
+    <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Site menu" inert>
+      <nav aria-label="Main">
+        <ul>
+          {NAV.map((item, i) => (
+            <li>
+              <a
+                class="menu-link"
+                href={item.href}
+                style={`--i:${i}`}
+                aria-current={path === item.href || path.startsWith(item.href + "/") ? "page" : undefined}
+              >
+                <span class="mono">0{i + 1}</span>{item.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="menu-foot">
+        <a href={`mailto:${SITE.email}`}>Email</a>
+        <a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
+    </div>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div>
+          <h2>{SITE.name}</h2>
+          <p>Platform engineer with 9+ years on Azure, AWS and Kubernetes, building toward AI and MLOps in public.</p>
+        </div>
+        <div>
+          <h2>Navigate</h2>
+          <ul>
+            <li><a href="/">Home</a></li>
+            {NAV.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <h2>Follow</h2>
+          <ul>
+            <li><a href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+            <li><a href="/rss.xml">RSS</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-base mono">
+        <span>© {year} {SITE.name}</span>
+        <span>Built with Astro. Hosted on Netlify.</span>
+      </div>
+    </footer>
+
+    <script>
+      const body = document.body;
+      const header = document.getElementById("site-header")!;
+      const btn = document.getElementById("menu-btn")!;
+      const label = document.getElementById("menu-label")!;
+      const menu = document.getElementById("menu")!;
+
+      function setMenu(open: boolean) {
+        body.classList.toggle("menu-open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        label.textContent = open ? "Close" : "Menu";
+        menu.toggleAttribute("inert", !open);
+        if (open) menu.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+        else btn.focus({ preventScroll: true });
+      }
+      btn.addEventListener("click", () => setMenu(!body.classList.contains("menu-open")));
+      menu.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) setMenu(false);
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && body.classList.contains("menu-open")) setMenu(false);
+      });
+
+      const onScroll = () => {
+        const s = window.scrollY > 24;
+        header.classList.toggle("scrolled", s);
+        body.classList.toggle("scrolled-page", s);
+      };
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    </script>
+  </body>
+</html>

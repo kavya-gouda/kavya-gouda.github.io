@@ -1,0 +1,77 @@
+---
+export interface Item {
+  title: string;
+  href: string;
+  meta?: string;
+  summary?: string;
+  tags?: string[];
+  external?: boolean;
+}
+interface Props {
+  items: Item[];
+  label?: string;
+}
+const { items, label = "List" } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<ul class="rows" aria-label={label} data-rows>
+  {items.map((it, i) => (
+    <li class:list={["row", { "is-active": i === 0 }]} style={`--i:${i}`}>
+      <a href={it.href} target={it.external ? "_blank" : undefined} rel={it.external ? "noopener noreferrer" : undefined}>
+        <span class="row-head">
+          <span class="row-index">— {pad(i + 1)}</span>
+          <span class="row-title">{it.title}</span>
+          {it.meta && <span class="row-meta">{it.meta}</span>}
+        </span>
+        {(it.summary || it.tags?.length) && (
+          <span class="row-more">
+            <span>
+              {it.summary && <span class="row-summary" style="display:block">{it.summary}</span>}
+              {it.tags?.length ? (
+                <span class="row-stack">
+                  {it.tags.map((t) => <span class="chip">{t}</span>)}
+                </span>
+              ) : null}
+            </span>
+          </span>
+        )}
+      </a>
+    </li>
+  ))}
+</ul>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-rows]").forEach((list) => {
+    const rows = Array.from(list.querySelectorAll<HTMLElement>(".row"));
+    const activate = (row: HTMLElement) => {
+      rows.forEach((r) => r.classList.toggle("is-active", r === row));
+    };
+    rows.forEach((row) => {
+      row.addEventListener("pointerenter", (e) => {
+        if ((e as PointerEvent).pointerType === "mouse") activate(row);
+      });
+      row.addEventListener("focusin", () => activate(row));
+    });
+
+    // Touch devices have no hover: activate the row nearest the middle of the viewport.
+    if (window.matchMedia("(hover: none)").matches) {
+      let ticking = false;
+      const pick = () => {
+        ticking = false;
+        const mid = window.innerHeight * 0.55;
+        let best = rows[0];
+        let bestDist = Infinity;
+        for (const r of rows) {
+          const rect = r.getBoundingClientRect();
+          const d = Math.abs(rect.top + Math.min(rect.height, 90) / 2 - mid);
+          if (d < bestDist) { bestDist = d; best = r; }
+        }
+        if (best) activate(best);
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(pick); }
+      }, { passive: true });
+    }
+  });
+</script>

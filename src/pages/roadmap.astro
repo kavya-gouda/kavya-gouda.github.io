@@ -1,0 +1,78 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+
+type Status = "done" | "next" | "planned";
+const label: Record<Status, string> = { done: "Done", next: "Next", planned: "Planned" };
+
+const stages: { title: string; text: string; items: [Status, string][] }[] = [
+  {
+    title: "AI engineering foundations",
+    text: "Tracked in the learning-ai-in-public repo, one folder of notes and code per topic.",
+    items: [
+      ["done", "LLM fundamentals"],
+      ["done", "Prompting and context"],
+      ["done", "Agents and tool calling"],
+      ["next", "RAG (retrieval-augmented generation)"],
+      ["next", "Vector databases"],
+      ["next", "Fine-tuning"],
+    ],
+  },
+  {
+    title: "ML on Kubernetes",
+    text: "Where my platform background applies directly: scheduling and running accelerated workloads.",
+    items: [
+      ["done", "Dynamic Resource Allocation for GPUs and devices (see the DRA post)"],
+      ["planned", "GPU node pools, quotas and cost controls on AKS"],
+      ["planned", "Batch and training jobs with queueing"],
+    ],
+  },
+  {
+    title: "Model delivery",
+    text: "Treat models like any other release: versioned, tested and promoted through environments.",
+    items: [
+      ["planned", "Model serving on Kubernetes"],
+      ["planned", "CI/CD for models and prompts with evaluation gates"],
+      ["planned", "Experiment tracking and a model registry"],
+      ["planned", "Reproducible ML pipelines"],
+    ],
+  },
+  {
+    title: "Operating AI in production",
+    text: "The reliability work I already do, pointed at model and LLM workloads.",
+    items: [
+      ["planned", "Observability for inference: latency, tokens, cost, drift"],
+      ["planned", "LLM evaluation and guardrails"],
+      ["planned", "Security and access control for AI workloads"],
+    ],
+  },
+];
+---
+
+<Base title="Roadmap" description="My public learning path from platform engineering into AI engineering and MLOps.">
+  <div class="page">
+    <h1 class="page-title">Roadmap</h1>
+    <p class="page-lede">
+      My path from platform engineering into AI and MLOps. Items move from planned to done when there is a post, a repo or
+      a working lab to show for them. Progress lives in
+      <a href={`${SITE.github}/learning-ai-in-public`} target="_blank" rel="noopener noreferrer" style="border-bottom:1px solid var(--accent)">learning-ai-in-public</a>.
+    </p>
+
+    <div class="stages">
+      {stages.map((s, i) => (
+        <section class="stage-row">
+          <span class="mono">— 0{i + 1}</span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul class="items">
+              {s.items.map(([status, text]) => (
+                <li><span class={`badge ${status}`}>{label[status]}</span><span>{text}</span></li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

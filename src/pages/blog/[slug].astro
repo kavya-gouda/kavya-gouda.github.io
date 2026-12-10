@@ -1,0 +1,37 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { getPosts, formatDate, readingTime, tagSlug } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts
+    .filter((p) => !p.data.externalUrl)
+    .map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+
+<Base title={d.title} description={d.description ?? `${d.title}. Tags: ${d.tags.join(", ")}.`} type="article">
+  <article class="article">
+    <header class="article-head">
+      <a class="mono" href="/blog">← Writing</a>
+      <h1 class="article-title">{d.title}</h1>
+      <p class="mono">
+        <time datetime={d.date.toISOString()}>{formatDate(d.date, "long")}</time> · {readingTime(entry.body)} min read
+        {d.draft && " · Draft"}
+      </p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px">
+        {d.tags.map((t) => <a class="chip" href={`/tags/${tagSlug(t)}`}>{t}</a>)}
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    <footer class="article-foot">
+      <a class="link-more" href="/blog">← All posts</a>
+      <a class="link-more" href="#main">Back to top ↑</a>
+    </footer>
+  </article>
+</Base>

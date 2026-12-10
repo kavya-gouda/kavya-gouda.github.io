@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import WorkList from "../../components/WorkList.astro";
+import { getProjects } from "../../lib/posts";
+
+const projects = await getProjects();
+const items = projects.map((p) => ({
+  title: p.data.title,
+  href: `/projects/${p.id}`,
+  meta: `${p.data.year} · ${p.data.status}`,
+  summary: p.data.summary,
+  tags: p.data.stack,
+}));
+---
+
+<Base title="Projects" description="Hands-on labs and builds across Kubernetes, cloud platforms and AI engineering.">
+  <div class="page">
+    <h1 class="page-title">Projects</h1>
+    <p class="page-lede">Labs and builds across Kubernetes, cloud platforms and AI engineering. Hover a row for details.</p>
+    <WorkList items={items} label="All projects" />
+  </div>
+</Base>

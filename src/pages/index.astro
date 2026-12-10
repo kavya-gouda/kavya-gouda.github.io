@@ -1,0 +1,69 @@
+---
+import Base from "../layouts/Base.astro";
+import WorkList from "../components/WorkList.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts, getProjects } from "../lib/posts";
+import { SITE } from "../data/site";
+
+const projects = (await getProjects()).filter((p) => p.data.featured);
+const posts = (await getPosts()).slice(0, 5);
+
+const items = projects.map((p) => ({
+  title: p.data.title,
+  href: `/projects/${p.id}`,
+  meta: `${p.data.year} · ${p.data.status}`,
+  summary: p.data.summary,
+  tags: p.data.stack,
+}));
+
+const caps = [
+  { n: "01", title: "Platform engineering", text: "Kubernetes, Docker, Helm, Terraform and GitOps for dependable multi-environment cloud platforms on Azure and AWS." },
+  { n: "02", title: "CI/CD and DevSecOps", text: "GitHub Actions, Jenkins and Azure DevOps, with SAST, DAST and secret scanning built into the pipeline." },
+  { n: "03", title: "Observability and reliability", text: "Prometheus, Grafana and ELK, plus production troubleshooting that shortens incidents and builds release confidence." },
+  { n: "04", title: "AI and MLOps", text: "In progress, in public: agents, RAG, GPU scheduling on Kubernetes, model serving and ML pipelines.", isNew: true },
+];
+---
+
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title" class="sr-only">{SITE.name}: {SITE.role}</h1>
+    <p class="hero-kicker mono">
+      <b>{SITE.name}</b><br />
+      Platform engineer, 9+ years<br />
+      Now building toward AI / MLOps
+    </p>
+    <WorkList items={items} label="Selected projects" />
+    <div><a class="link-more" href="/projects">View all projects</a></div>
+  </section>
+
+  <section class="block" aria-labelledby="statement">
+    <span class="mono block-label">— Focus</span>
+    <h2 id="statement" class="statement">
+      I build the platforms teams ship on. Now I'm applying that to <em>machine learning</em>.
+    </h2>
+    <p class="lede">
+      Nine years of making delivery pipelines reliable, secure and repeatable. The same discipline applies to models:
+      reproducible pipelines, scheduled GPUs, observable serving. I'm learning it by building, and writing it down here.
+    </p>
+    <a class="link-more" href="/roadmap">See the roadmap</a>
+  </section>
+
+  <section class="block" aria-labelledby="caps-title">
+    <span class="mono block-label" id="caps-title">— Capabilities</span>
+    <div class="cap-grid">
+      {caps.map((c) => (
+        <article class="cap">
+          <span class="mono">{c.n}</span>
+          <h3>{c.title}</h3>
+          <p>{c.text} {c.isNew && <a class="tag-new" href="/roadmap">Roadmap →</a>}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="writing-title">
+    <span class="mono block-label" id="writing-title">— Latest writing</span>
+    <PostList posts={posts} />
+    <a class="link-more" href="/blog">All posts</a>
+  </section>
+</Base>

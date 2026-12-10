@@ -1,0 +1,60 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../data/site";
+
+const skills = [
+  ["Cloud", "Azure, AWS"],
+  ["Containers", "Kubernetes, Docker, Helm"],
+  ["Infrastructure as code", "Terraform, GitOps"],
+  ["Delivery", "GitHub Actions, Jenkins, Azure DevOps"],
+  ["Security", "SAST, DAST, secret scanning, identity and RBAC"],
+  ["Observability", "Prometheus, Grafana, ELK"],
+  ["Learning now", "LLMs, agents, RAG, GPU workloads, model serving"],
+];
+---
+
+<Base title="About" description="DevOps and platform engineer with 9+ years on Azure, AWS and Kubernetes, moving into AI and MLOps.">
+  <div class="page">
+    <h1 class="page-title">About</h1>
+    <p class="page-lede">DevOps and Cloud Engineer. 9+ years. Azure, AWS, Kubernetes.</p>
+
+    <div style="max-width: 760px; font-size: 1.15rem; line-height: 1.7">
+      <p>
+        I'm Kavya Gouda. I turn complex delivery pipelines into reliable, secure and scalable platforms. I specialize in
+        Azure and AWS, Kubernetes-first operations, and platform automation that helps teams ship faster without giving up
+        stability.
+      </p>
+      <p>
+        Recent work includes scaling and operating dozens of Kubernetes clusters, migrating large CI/CD estates to GitHub
+        Actions, and building DevSecOps controls into engineering workflows. I like reusable platform patterns that reduce
+        operational load and give product teams a smoother path from commit to production.
+      </p>
+      <p>
+        I'm now moving into AI and MLOps. I'm doing it in public: notes in
+        <a href="/blog" style="border-bottom:1px solid var(--accent)">Writing</a>, labs in
+        <a href="/projects" style="border-bottom:1px solid var(--accent)">Projects</a> and the plan on the
+        <a href="/roadmap" style="border-bottom:1px solid var(--accent)">Roadmap</a>.
+      </p>
+    </div>
+
+    <h2 class="mono year-label">Toolbox</h2>
+    <ul class="list">
+      {skills.map(([k, v]) => (
+        <li>
+          <div class="list-item" style="padding-block:16px">
+            <span class="mono">{k}</span>
+            <span class="list-title" style="font-size:clamp(1rem,2vw,1.4rem)">{v}</span>
+            <span></span>
+          </div>
+        </li>
+      ))}
+    </ul>
+
+    <h2 class="mono year-label">Contact</h2>
+    <div style="display:flex; flex-wrap:wrap; gap:8px">
+      <a class="chip" href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      <a class="chip" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a class="chip" href={SITE.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </div>
+  </div>
+</Base>
