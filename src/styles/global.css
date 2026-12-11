@@ -175,7 +175,7 @@ main { display: block; }
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: max(160px, calc(100svh - 560px)) var(--page-px) 56px;
+  padding: max(160px, calc(100svh - 440px)) var(--page-px) 56px;
   display: flex; flex-direction: column; justify-content: flex-end;
 }
 .hero-kicker { position: absolute; left: var(--page-px); top: 150px; max-width: 34ch; line-height: 1.7; }
@@ -191,7 +191,7 @@ main { display: block; }
 .row-head { display: flex; align-items: baseline; gap: 16px; }
 .row-index { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); min-width: 3.2em; flex: none; }
 .row-title {
-  font-size: clamp(2rem, 8vw, 5.5rem); font-weight: 500; line-height: 0.95; letter-spacing: -0.025em;
+  font-size: clamp(1.4rem, 5.6vw, 3.85rem); font-weight: 500; line-height: 1; letter-spacing: -0.025em;
   transition: color 0.3s;
 }
 .row-meta { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: none; }
