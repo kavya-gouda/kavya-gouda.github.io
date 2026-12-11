@@ -1,0 +1,42 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { COURSES, getChapters, getCourse, groupBySection, chapterHref } from "../../../lib/courses";
+import { readingTime } from "../../../lib/posts";
+
+export function getStaticPaths() {
+  return COURSES.map((c) => ({ params: { course: c.slug } }));
+}
+
+const { course: slug } = Astro.params;
+const course = getCourse(slug!)!;
+const chapters = await getChapters(course.slug);
+const groups = groupBySection(chapters);
+const minutes = chapters.reduce((sum, c) => sum + readingTime(c.body), 0);
+---
+<Base title={course.title} description={course.description}>
+  <div class="page">
+    <a class="mono" href="/courses">← Courses</a>
+    <h1 class="page-title" style="margin-top:16px">{course.title}</h1>
+    <p class="page-lede" style="margin-bottom:24px">{course.description}</p>
+    <p class="mono" style="margin-bottom:56px">
+      {chapters.length} chapters · about {Math.round(minutes / 60)} h reading ·
+      <a class="link-more" href={course.repo} target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a>
+    </p>
+    {groups.map((g) => (
+      <section>
+        <h2 class="mono year-label">{g.section}</h2>
+        <ul class="list">
+          {g.chapters.map((ch) => (
+            <li>
+              <a class="list-item" href={chapterHref(ch)}>
+                <span class="mono">{String(ch.data.order).padStart(2, "0")}</span>
+                <span class="list-title">{ch.data.title}</span>
+                <span class="list-meta"><span class="mono">{readingTime(ch.body)} min</span></span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>

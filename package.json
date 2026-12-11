@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
+    "sync:courses": "node scripts/sync-courses.mjs",
+    "predev": "node scripts/sync-courses.mjs",
     "dev": "astro dev",
+    "prebuild": "node scripts/sync-courses.mjs",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check"

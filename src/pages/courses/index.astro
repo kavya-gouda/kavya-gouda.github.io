@@ -1,0 +1,25 @@
+---
+import Base from "../../layouts/Base.astro";
+import { COURSES, getChapters } from "../../lib/courses";
+
+const items = await Promise.all(
+  COURSES.map(async (c) => ({ course: c, count: (await getChapters(c.slug)).length })),
+);
+---
+<Base title="Courses" description="Study notes from courses I have worked through, one page per chapter.">
+  <div class="page">
+    <h1 class="page-title">Courses</h1>
+    <p class="page-lede">Notes from courses I have worked through, written as one page per chapter. Each set lives in its own public GitHub repo and is published here.</p>
+    <ul class="list">
+      {items.map(({ course, count }) => (
+        <li>
+          <a class="list-item" href={`/courses/${course.slug}`}>
+            <span class="mono">{count} chapters</span>
+            <span class="list-title">{course.title}</span>
+            <span class="list-meta"><span class="mono">{course.description}</span></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

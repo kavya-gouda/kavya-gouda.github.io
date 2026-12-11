@@ -29,4 +29,23 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { blog, projects };
+// Chapters are pulled from separate GitHub repos by scripts/sync-courses.mjs into
+// src/content/courses/<course>/chapters/*.md. The entry id is "<course>/<file-name>".
+const courses = defineCollection({
+  loader: glob({
+    pattern: "*/chapters/*.md",
+    base: "./src/content/courses",
+    generateId: ({ entry }) => entry.replace(/\.md$/, "").replace("/chapters/", "/"),
+  }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    course: z.string(),
+    order: z.number(),
+    section: z.string(),
+    tags: z.array(z.string()).default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { blog, projects, courses };
