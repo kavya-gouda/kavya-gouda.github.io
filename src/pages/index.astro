@@ -11,7 +11,7 @@ const posts = (await getPosts()).slice(0, 5);
 const items = projects.map((p) => ({
   title: p.data.title,
   href: `/projects/${p.id}`,
-  meta: `${p.data.year} · ${p.data.status}`,
+  meta: `${p.data.year}`,
   summary: p.data.summary,
   tags: p.data.stack,
 }));
