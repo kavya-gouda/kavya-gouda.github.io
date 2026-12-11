@@ -1,0 +1,42 @@
+---
+import { render } from "astro:content";
+import Base from "../../../layouts/Base.astro";
+import { COURSES, getChapters, getCourse, chapterSlug, chapterHref } from "../../../lib/courses";
+import { readingTime } from "../../../lib/posts";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const c of COURSES) {
+    const chapters = await getChapters(c.slug);
+    chapters.forEach((entry, i) => {
+      paths.push({
+        params: { course: c.slug, slug: chapterSlug(entry) },
+        props: { entry, prev: chapters[i - 1], next: chapters[i + 1], total: chapters.length },
+      });
+    });
+  }
+  return paths;
+}
+
+const { entry, prev, next, total } = Astro.props;
+const course = getCourse(entry.data.course)!;
+const { Content } = await render(entry);
+const d = entry.data;
+---
+<Base title={`${d.title} | ${course.title}`} description={d.description} type="article">
+  <article class="article">
+    <header class="article-head">
+      <a class="mono" href={`/courses/${course.slug}`}>← {course.title}</a>
+      <h1 class="article-title">{d.title}</h1>
+      <p class="mono">Chapter {d.order} of {total} · {d.section} · {readingTime(entry.body)} min read{d.draft && " · Draft"}</p>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; margin-top:16px">
+        {d.tags.map((t) => <span class="chip">{t}</span>)}
+      </div>
+    </header>
+    <div class="prose"><Content /></div>
+    <footer class="article-foot">
+      {prev ? <a class="link-more" href={chapterHref(prev)}>← {prev.data.title}</a> : <a class="link-more" href={`/courses/${course.slug}`}>← All chapters</a>}
+      {next ? <a class="link-more" href={chapterHref(next)}>{next.data.title} →</a> : <a class="link-more" href={`/courses/${course.slug}`}>All chapters →</a>}
+    </footer>
+  </article>
+</Base>
