@@ -2,7 +2,7 @@
 title: "How to Think Clearly in the Era of AI"
 summary: "28 chapters of study notes on clear thinking next to AI tools, with 38 diagrams and an AI-perspective section in every chapter."
 year: 2026
-order: 2
+order: 0
 status: Learning
 stack: ["Mental models", "Decision making", "AI workflows"]
 repo: "https://github.com/kavya-gouda/how-to-think-clearly-in-the-era-of-ai"
